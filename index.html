@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finora - Expense Tracker</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/src/style.css" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              brand: "#16A34A",
+              danger: "#EF4444",
+              ink: "#111827",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-[#F7F8F7] text-gray-900">
+    <div class="min-h-screen flex">
+
+      <!-- Add Transaction Modal -->
+      <div
+        id="transaction-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+      >
+        <div
+          class="bg-white w-full max-w-120 rounded-2xl shadow-2xl overflow-hidden"
+        >
+          <!-- Header -->
+          <div
+            class="flex items-center justify-between px-6 py-5 border-b border-gray-100"
+          >
+            <div>
+              <h2 class="text-xl font-bold text-gray-900">Add Transaction</h2>
+              <p class="text-xs text-gray-400 mt-1">
+                Record your income or expenses
+              </p>
+            </div>
+
+            <button
+              id="close-modal"
+              class="w-9 h-9 rounded-xl bg-gray-50 hover:bg-red-50 hover:text-red-500 flex items-center justify-center text-gray-500 transition"
+            >
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Form -->
+          <div class="p-6 space-y-5">
+            <!-- Transaction Type -->
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-3">
+                Transaction Type
+              </label>
+
+              <div class="grid grid-cols-2 gap-3">
+                <button
+                  id="income-type"
+                  class="flex items-center justify-center gap-2 py-3 rounded-xl border  text-green-500 bg-green-50 border-green-300 font-semibold text-sm transition transcation-type-btn"
+                >
+                  <i data-lucide="trending-up" class="w-4 h-4"></i>
+                  Income
+                </button>
+
+                <button
+                  id="expense-type"
+                  class="flex items-center justify-center gap-2 py-3 rounded-xl border border-gray-200 text-gray-500 hover:bg-red-50 hover:border-red-300 font-semibold text-sm transition transcation-type-btn"
+                >
+                  <i data-lucide="trending-down" class="w-4 h-4"></i>
+                  Expense
+                </button>
+              </div>
+            </div>
+
+            <!-- Amount -->
+            <div>
+              <label
+                for="amount"
+                class="block text-sm font-semibold text-gray-700 mb-2"
+              >
+                Amount
+              </label>
+
+              <div class="relative">
+                <span
+                  class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-semibold"
+                >
+                  Rs.
+                </span>
+                <input
+                  id="amount"
+                  type="number"
+                  placeholder="0.00"
+                  class="w-full border border-gray-200 rounded-xl pl-14 pr-4 py-3.5 text-lg font-bold outline-none focus:border-green-500 focus:ring-4 focus:ring-green-500/10 transition"
+                />
+              </div>
+            </div>
+
+            <!-- Title -->
+            <div>
+              <label
+                for="title"
+                class="block text-sm font-semibold text-gray-700 mb-2"
+              >
+                Transaction Title
+              </label>
+              <input
+                id="title"
+                type="text"
+                placeholder="e.g. Monthly Salary"
+                class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-green-500 focus:ring-4 focus:ring-green-500/10 transition"
+              />
+            </div>
+
+            <!-- Category and Date -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  for="category"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                >
+                  Category
+                </label>
+                <select
+                  id="category"
+                  class="w-full border border-gray-200 rounded-xl px-3 py-3 text-sm bg-white outline-none focus:border-green-500"
+                >
+                  <option value="">Select category</option>
+                  <option>Salary</option>
+                  <option>Freelance</option>
+                  <option>Business</option>
+                  <option>Food</option>
+                  <option>Shopping</option>
+                  <option>Transport</option>
+                  <option>Bills</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="date"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                >
+                  Date
+                </label>
+                <input
+                  id="date"
+                  type="date"
+                  class="w-full min-w-0 border border-gray-200 rounded-xl px-2 py-3 text-sm bg-white outline-none focus:border-green-500"
+                />
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div>
+              <label
+                for="description"
+                class="block text-sm font-semibold text-gray-700 mb-2"
+              >
+                Description
+                <span class="text-gray-400 font-normal">(Optional)</span>
+              </label>
+              <textarea
+                id="description"
+                rows="2"
+                placeholder="Add some notes..."
+                class="w-full resize-none border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-green-500 focus:ring-4 focus:ring-green-500/10 transition"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="px-6 py-5 bg-gray-50 border-t border-gray-100 flex gap-3">
+            <button
+              id="cancel-transaction"
+              class="flex-1 py-3 rounded-xl border border-gray-200 bg-white text-gray-600 text-sm font-semibold hover:bg-gray-100 transition"
+            >
+              Cancel
+            </button>
+
+            <button
+              id="save-transaction"
+              class="flex-1 py-3 rounded-xl bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2"
+            >
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Save Transaction
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile overlay -->
+      <div
+        id="overlay"
+        onclick="toggleSidebar()"
+        class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"
+      ></div>
+
+      <!-- Sidebar -->
+      <aside
+        id="sidebar"
+        class="sidebar fixed lg:sticky top-0 left-0 z-40 w-65 h-screen bg-white border-r border-gray-100 flex flex-col -translate-x-full lg:translate-x-0"
+      >
+        <div
+          class="h-21.25 px-7 flex items-center gap-3 border-b border-gray-100"
+        >
+          <div
+            class="w-10 h-10 rounded-xl bg-green-600 flex items-center justify-center text-white"
+          >
+            <i data-lucide="wallet" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-xl tracking-tight">
+              finora<span class="text-green-600">.</span>
+            </h1>
+            <p class="text-[10px] text-gray-400 tracking-widest uppercase">
+              Personal Finance
+            </p>
+          </div>
+        </div>
+
+        <div class="px-5 pt-8">
+          <p
+            class="text-[10px] font-bold text-gray-400 tracking-[2px] mb-4 px-3"
+          >
+            MENU
+          </p>
+
+          <nav class="space-y-1">
+            <button
+              onclick="showPage('dashboard', this)"
+              class="nav-link active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-gray-500 hover:bg-gray-50 transition"
+            >
+              <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+              Dashboard
+            </button>
+
+            <button
+              onclick="showPage('income', this)"
+              class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-gray-500 hover:bg-gray-50 transition"
+            >
+              <i data-lucide="trending-up" class="w-5 h-5"></i>
+              Income
+            </button>
+
+            <button
+              onclick="showPage('expenses', this)"
+              class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-gray-500 hover:bg-gray-50 transition"
+            >
+              <i data-lucide="trending-down" class="w-5 h-5"></i>
+              Expenses
+            </button>
+          </nav>
+        </div>
+
+        <div class="mt-auto p-5">
+          <div class="bg-green-50 rounded-2xl p-4 mb-5">
+            <div
+              class="w-9 h-9 rounded-xl bg-green-100 flex items-center justify-center mb-3"
+            >
+              <i data-lucide="lightbulb" class="w-5 h-5 text-green-700"></i>
+            </div>
+            <h3 class="text-sm font-bold mb-1">Smart saving tip</h3>
+            <p class="text-xs text-gray-500 leading-relaxed">
+              Track your spending daily to build better financial habits.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 border-t border-gray-100 pt-5">
+            <div
+              class="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center font-bold text-sm"
+            >
+              K
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold">Kaif Soomro</p>
+              <p class="text-xs text-gray-400">Personal Account</p>
+            </div>
+            <i data-lucide="more-horizontal" class="w-5 h-5 text-gray-400"></i>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0">
+        <!-- Header -->
+        <header
+          class="h-21.25 bg-white border-b border-gray-100 flex items-center justify-between px-5 md:px-9 sticky top-0 z-20"
+        >
+          <div class="flex items-center gap-3">
+            <button
+              onclick="toggleSidebar()"
+              class="lg:hidden p-2 hover:bg-gray-100 rounded-lg"
+            >
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <p class="text-xs text-gray-400 hidden sm:block">
+                Welcome back, Kaif 👋
+              </p>
+              <h2 id="page-heading" class="text-lg md:text-xl font-bold">
+                Dashboard
+              </h2>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button
+              class="relative w-10 h-10 rounded-xl border border-gray-200 flex items-center justify-center hover:bg-gray-50"
+            >
+              <i data-lucide="bell" class="w-4.5 h-4.5"></i>
+              <span
+                class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"
+              ></span>
+            </button>
+            <div class="hidden sm:block text-right">
+              <p class="text-xs font-bold">December 2026</p>
+              <p class="text-[11px] text-gray-400">Personal Finance</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="p-5 md:p-9 max-w-375 mx-auto">
+          <!-- ================= DASHBOARD ================= -->
+          <section id="dashboard" class="page active">
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8"
+            >
+              <div>
+                <h2 class="text-2xl font-extrabold tracking-tight">
+                  Financial Overview
+                </h2>
+                <p class="text-sm text-gray-400 mt-1">
+                  Here's what's happening with your money.
+                </p>
+              </div>
+              <button
+                id="add_transaction_button"
+                class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition"
+              >
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                Add Transaction
+              </button>
+            </div>
+
+            <!-- Stats -->
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-7"
+            >
+              <div
+                class="bg-green-600 rounded-2xl p-5 text-white shadow-lg shadow-green-600/10"
+              >
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-green-100">Total Balance</span>
+                  <div
+                    class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center"
+                  >
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                  </div>
+                </div>
+                <h3 class="text-3xl font-extrabold mt-5">Rs. 85,450</h3>
+                <p class="text-xs text-green-100 mt-3">
+                  Your available balance
+                </p>
+              </div>
+
+              <div class="bg-white border border-gray-100 rounded-2xl p-5">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-500">Total Income</span>
+                  <div
+                    class="w-9 h-9 rounded-xl bg-green-50 text-green-600 flex items-center justify-center"
+                  >
+                    <i data-lucide="arrow-down-left" class="w-5 h-5"></i>
+                  </div>
+                </div>
+                <h3 class="text-2xl font-extrabold mt-5">Rs. 120,000</h3>
+                <p class="text-xs text-green-600 mt-3 font-medium">
+                  ↑ 12.5%
+                  <span class="text-gray-400 font-normal">this month</span>
+                </p>
+              </div>
+
+              <div class="bg-white border border-gray-100 rounded-2xl p-5">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-500">Total Expenses</span>
+                  <div
+                    class="w-9 h-9 rounded-xl bg-red-50 text-red-500 flex items-center justify-center"
+                  >
+                    <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                  </div>
+                </div>
+                <h3 class="text-2xl font-extrabold mt-5">Rs. 34,550</h3>
+                <p class="text-xs text-red-500 mt-3 font-medium">
+                  ↑ 4.2%
+                  <span class="text-gray-400 font-normal">this month</span>
+                </p>
+              </div>
+
+              <div class="bg-white border border-gray-100 rounded-2xl p-5">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-500">Savings</span>
+                  <div
+                    class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"
+                  >
+                    <i data-lucide="piggy-bank" class="w-5 h-5"></i>
+                  </div>
+                </div>
+                <h3 class="text-2xl font-extrabold mt-5">Rs. 85,450</h3>
+                <p class="text-xs text-gray-400 mt-3">71% of your income</p>
+              </div>
+            </div>
+
+            <!-- Chart and Expense Breakdown -->
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-5 mb-7">
+              <div
+                class="xl:col-span-2 bg-white border border-gray-100 rounded-2xl p-5 md:p-6"
+              >
+                <div class="flex justify-between items-center mb-7">
+                  <div>
+                    <h3 class="font-bold text-base">Income vs Expenses</h3>
+                    <p class="text-xs text-gray-400 mt-1">
+                      Your financial activity throughout the year
+                    </p>
+                  </div>
+                  <select
+                    class="text-xs border border-gray-200 rounded-lg px-3 py-2 outline-none bg-white"
+                  >
+                    <option>This Year</option>
+                    <option>This Month</option>
+                  </select>
+                </div>
+
+                <div class="flex items-center gap-5 mb-6">
+                  <div class="flex items-center gap-2 text-xs text-gray-500">
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                    Income
+                  </div>
+                  <div class="flex items-center gap-2 text-xs text-gray-500">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                    Expenses
+                  </div>
+                </div>
+
+                <div
+                  class="h-52.5 flex items-end justify-between gap-3 border-b border-gray-100 pb-2 px-1"
+                >
+                  <div
+                    class="flex-1 h-full flex items-end justify-center gap-1"
+                  >
+                    <div
+                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
+                      style="height: 65%"
+                    ></div>
+                    <div
+                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
+                      style="height: 35%"
+                    ></div>
+                  </div>
+                  <div
+                    class="flex-1 h-full flex items-end justify-center gap-1"
+                  >
+                    <div
+                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
+                      style="height: 80%"
+                    ></div>
+                    <div
+                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
+                      style="height: 45%"
+                    ></div>
+                  </div>
+                  <div
+                    class="flex-1 h-full flex items-end justify-center gap-1"
+                  >
+                    <div
+                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
+                      style="height: 55%"
+                    ></div>
+                    <div
+                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
+                      style="height: 30%"
+                    ></div>
+                  </div>
+                  <div
+                    class="flex-1 h-full flex items-end justify-center gap-1"
+                  >
+                    <div
+                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
+                      style="height: 90%"
+                    ></div>
+                    <div
+                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
+                      style="height: 50%"
+                    ></div>
+                  </div>
+                  <div
+                    class="flex-1 h-full flex items-end justify-center gap-1"
+                  >
+                    <div
+                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
+                      style="height: 70%"
+                    ></div>
+                    <div
+                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
+                      style="height: 40%"
+                    ></div>
+                  </div>
+                  <div
+                    class="flex-1 h-full flex items-end justify-center gap-1"
+                  >
+                    <div
+                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
+                      style="height: 95%"
+                    ></div>
+                    <div
+                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
+                      style="height: 55%"
+                    ></div>
+                  </div>
+                </div>
+                <div
+                  class="flex justify-between text-[11px] text-gray-400 mt-3 px-1"
+                >
+                  <span>Jan</span><span>Mar</span><span>May</span
+                  ><span>Jul</span><span>Sep</span><span>Dec</span>
+                </div>
+              </div>
+
+              <!-- Breakdown -->
+              <div
+                class="bg-white border border-gray-100 rounded-2xl p-5 md:p-6"
+              >
+                <h3 class="font-bold text-base">Expense Breakdown</h3>
+                <p class="text-xs text-gray-400 mt-1">Where your money goes</p>
+
+                <div
+                  class="relative w-40 h-40 mx-auto my-7 rounded-full"
+                  style="
+                    background: conic-gradient(
+                      #16a34a 0% 35%,
+                      #ef4444 35% 60%,
+                      #f59e0b 60% 78%,
+                      #3b82f6 78% 90%,
+                      #a855f7 90% 100%
+                    );
+                  "
+                >
+                  <div
+                    class="absolute inset-5 rounded-full bg-white flex flex-col items-center justify-center"
+                  >
+                    <span class="text-xs text-gray-400">Total</span>
+                    <span class="font-extrabold text-lg">34,550</span>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="flex justify-between text-xs">
+                    <span class="flex items-center gap-2"
+                      ><span class="w-2 h-2 rounded-full bg-green-600"></span
+                      >Food</span
+                    >
+                    <b>35%</b>
+                  </div>
+                  <div class="flex justify-between text-xs">
+                    <span class="flex items-center gap-2"
+                      ><span class="w-2 h-2 rounded-full bg-red-500"></span
+                      >Shopping</span
+                    >
+                    <b>25%</b>
+                  </div>
+                  <div class="flex justify-between text-xs">
+                    <span class="flex items-center gap-2"
+                      ><span class="w-2 h-2 rounded-full bg-amber-500"></span
+                      >Transport</span
+                    >
+                    <b>18%</b>
+                  </div>
+                  <div class="flex justify-between text-xs">
+                    <span class="flex items-center gap-2"
+                      ><span class="w-2 h-2 rounded-full bg-blue-500"></span
+                      >Bills</span
+                    >
+                    <b>12%</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="bg-white border border-gray-100 rounded-2xl p-5 md:p-6">
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <h3 class="font-bold">Recent Transactions</h3>
+                  <p class="text-xs text-gray-400 mt-1">
+                    Your latest financial activities
+                  </p>
+                </div>
+                <button
+                  onclick="showPage('expenses')"
+                  class="text-green-600 text-xs font-bold hover:underline"
+                >
+                  View All
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left min-w-137.5">
+                  <thead>
+                    <tr
+                      class="text-[11px] uppercase tracking-wider text-gray-400 border-b border-gray-100"
+                    >
+                      <th class="pb-4 font-semibold">Transaction</th>
+                      <th class="pb-4 font-semibold">Category</th>
+                      <th class="pb-4 font-semibold">Date</th>
+                      <th class="pb-4 font-semibold">Amount</th>
+                      <th class="pb-4 font-semibold">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-sm">
+                    <tr class="border-b border-gray-50">
+                      <td class="py-4 font-semibold">Monthly Salary</td>
+                      <td class="py-4 text-gray-500">Salary</td>
+                      <td class="py-4 text-gray-500">Dec 01, 2026</td>
+                      <td class="py-4 text-green-600 font-bold">
+                        + Rs. 80,000
+                      </td>
+                      <td class="py-4">
+                        <span
+                          class="bg-green-50 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold"
+                          >Income</span
+                        >
+                      </td>
+                    </tr>
+                    <tr class="border-b border-gray-50">
+                      <td class="py-4 font-semibold">Grocery Shopping</td>
+                      <td class="py-4 text-gray-500">Food</td>
+                      <td class="py-4 text-gray-500">Dec 02, 2026</td>
+                      <td class="py-4 text-red-500 font-bold">- Rs. 4,500</td>
+                      <td class="py-4">
+                        <span
+                          class="bg-red-50 text-red-600 px-3 py-1 rounded-full text-[10px] font-bold"
+                          >Expense</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-4 font-semibold">Freelance Project</td>
+                      <td class="py-4 text-gray-500">Freelance</td>
+                      <td class="py-4 text-gray-500">Dec 03, 2026</td>
+                      <td class="py-4 text-green-600 font-bold">
+                        + Rs. 40,000
+                      </td>
+                      <td class="py-4">
+                        <span
+                          class="bg-green-50 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold"
+                          >Income</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= INCOME PAGE ================= -->
+          <section id="income" class="page">
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8"
+            >
+              <div>
+                <h2 class="text-2xl font-extrabold tracking-tight">
+                  Income Overview
+                </h2>
+                <p class="text-sm text-gray-400 mt-1">
+                  Manage and track all your earnings.
+                </p>
+              </div>
+              <button
+                class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"
+              >
+                <i data-lucide="plus" class="w-4 h-4"></i> Add Income
+              </button>
+            </div>
+
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-7"
+            >
+              <div class="bg-green-600 text-white rounded-2xl p-6">
+                <div class="flex justify-between">
+                  <p class="text-sm text-green-100">Total Income</p>
+                  <i data-lucide="wallet" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-3xl font-extrabold mt-5">Rs. 120,000</h3>
+                <p class="text-xs text-green-100 mt-3">All time earnings</p>
+              </div>
+
+              <div class="bg-white border border-gray-100 rounded-2xl p-6">
+                <p class="text-sm text-gray-500">This Month</p>
+                <h3 class="text-3xl font-extrabold mt-5">Rs. 120,000</h3>
+                <p class="text-xs text-green-600 mt-3">
+                  ↑ 12.5% from last month
+                </p>
+              </div>
+
+              <div class="bg-white border border-gray-100 rounded-2xl p-6">
+                <p class="text-sm text-gray-500">Income Sources</p>
+                <h3 class="text-3xl font-extrabold mt-5">04</h3>
+                <p class="text-xs text-gray-400 mt-3">
+                  Active earning categories
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-5 mb-7">
+              <div
+                class="xl:col-span-2 bg-white border border-gray-100 rounded-2xl p-6"
+              >
+                <h3 class="font-bold">Income Sources</h3>
+                <p class="text-xs text-gray-400 mt-1 mb-7">
+                  Breakdown of your earnings
+                </p>
+
+                <div class="space-y-6">
+                  <div>
+                    <div class="flex justify-between text-sm mb-2">
+                      <span class="font-semibold">Salary</span>
+                      <span class="font-bold">Rs. 80,000</span>
+                    </div>
+                    <div
+                      class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="bg-green-600 h-full rounded-full"
+                        style="width: 67%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-sm mb-2">
+                      <span class="font-semibold">Freelancing</span>
+                      <span class="font-bold">Rs. 30,000</span>
+                    </div>
+                    <div
+                      class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="bg-green-500 h-full rounded-full"
+                        style="width: 25%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-sm mb-2">
+                      <span class="font-semibold">Business</span>
+                      <span class="font-bold">Rs. 7,000</span>
+                    </div>
+                    <div
+                      class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="bg-green-400 h-full rounded-full"
+                        style="width: 6%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-sm mb-2">
+                      <span class="font-semibold">Other</span>
+                      <span class="font-bold">Rs. 3,000</span>
+                    </div>
+                    <div
+                      class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="bg-green-300 h-full rounded-full"
+                        style="width: 3%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white border border-gray-100 rounded-2xl p-6">
+                <h3 class="font-bold">Quick Insight</h3>
+                <div class="mt-6 p-4 rounded-xl bg-green-50">
+                  <i
+                    data-lucide="trending-up"
+                    class="text-green-600 w-6 h-6 mb-3"
+                  ></i>
+                  <p class="font-bold text-sm">Great progress!</p>
+                  <p class="text-xs text-gray-500 leading-relaxed mt-2">
+                    Your income is growing. Keep tracking your earnings to
+                    understand your financial progress.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-gray-100 rounded-2xl p-5 md:p-6">
+              <div class="flex justify-between items-center mb-5">
+                <div>
+                  <h3 class="font-bold">Income History</h3>
+                  <p class="text-xs text-gray-400 mt-1">
+                    All your recorded earnings
+                  </p>
+                </div>
+                <button
+                  class="text-gray-500 border border-gray-200 rounded-lg px-3 py-2 text-xs flex gap-2 items-center"
+                >
+                  <i data-lucide="download" class="w-4 h-4"></i> Export
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-137.5 text-left">
+                  <thead>
+                    <tr
+                      class="text-[11px] text-gray-400 uppercase border-b border-gray-100"
+                    >
+                      <th class="pb-4">Source</th>
+                      <th class="pb-4">Category</th>
+                      <th class="pb-4">Date</th>
+                      <th class="pb-4">Amount</th>
+                      <th class="pb-4">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-sm">
+                    <tr class="border-b border-gray-50">
+                      <td class="py-5 font-semibold">Monthly Salary</td>
+                      <td class="py-5 text-gray-500">Salary</td>
+                      <td class="py-5 text-gray-500">Dec 01, 2026</td>
+                      <td class="py-5 font-bold text-green-600">
+                        + Rs. 80,000
+                      </td>
+                      <td class="py-5">
+                        <span
+                          class="text-green-700 bg-green-50 rounded-full px-3 py-1 text-xs"
+                          >Received</span
+                        >
+                      </td>
+                    </tr>
+                    <tr class="border-b border-gray-50">
+                      <td class="py-5 font-semibold">Web Development</td>
+                      <td class="py-5 text-gray-500">Freelance</td>
+                      <td class="py-5 text-gray-500">Dec 03, 2026</td>
+                      <td class="py-5 font-bold text-green-600">
+                        + Rs. 30,000
+                      </td>
+                      <td class="py-5">
+                        <span
+                          class="text-green-700 bg-green-50 rounded-full px-3 py-1 text-xs"
+                          >Received</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-5 font-semibold">Online Sales</td>
+                      <td class="py-5 text-gray-500">Business</td>
+                      <td class="py-5 text-gray-500">Dec 03, 2026</td>
+                      <td class="py-5 font-bold text-green-600">
+                        + Rs. 10,000
+                      </td>
+                      <td class="py-5">
+                        <span
+                          class="text-green-700 bg-green-50 rounded-full px-3 py-1 text-xs"
+                          >Received</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= EXPENSES PAGE ================= -->
+          <section id="expenses" class="page">
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8"
+            >
+              <div>
+                <h2 class="text-2xl font-extrabold tracking-tight">
+                  Expense Overview
+                </h2>
+                <p class="text-sm text-gray-400 mt-1">
+                  Monitor where your money is going.
+                </p>
+              </div>
+              <button
+                class="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"
+              >
+                <i data-lucide="plus" class="w-4 h-4"></i> Add Expense
+              </button>
+            </div>
+
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-7"
+            >
+              <div class="bg-red-500 text-white rounded-2xl p-6">
+                <div class="flex justify-between">
+                  <p class="text-sm text-red-100">Total Expenses</p>
+                  <i data-lucide="credit-card" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-3xl font-extrabold mt-5">Rs. 34,550</h3>
+                <p class="text-xs text-red-100 mt-3">Total money spent</p>
+              </div>
+
+              <div class="bg-white border border-gray-100 rounded-2xl p-6">
+                <p class="text-sm text-gray-500">This Month</p>
+                <h3 class="text-3xl font-extrabold mt-5">Rs. 34,550</h3>
+                <p class="text-xs text-red-500 mt-3">↑ 4.2% from last month</p>
+              </div>
+
+              <div class="bg-white border border-gray-100 rounded-2xl p-6">
+                <p class="text-sm text-gray-500">Total Transactions</p>
+                <h3 class="text-3xl font-extrabold mt-5">28</h3>
+                <p class="text-xs text-gray-400 mt-3">Recorded expenses</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-7">
+              <div class="bg-white border border-gray-100 rounded-2xl p-6">
+                <h3 class="font-bold">Spending Categories</h3>
+                <p class="text-xs text-gray-400 mt-1 mb-7">
+                  Your expenses by category
+                </p>
+
+                <div class="space-y-5">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-green-50 text-green-600 flex items-center justify-center"
+                    >
+                      <i data-lucide="utensils" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1">
+                      <p class="text-sm font-semibold">Food & Dining</p>
+                      <p class="text-xs text-gray-400">12 transactions</p>
+                    </div>
+                    <b class="text-sm">Rs. 12,000</b>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-red-50 text-red-500 flex items-center justify-center"
+                    >
+                      <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1">
+                      <p class="text-sm font-semibold">Shopping</p>
+                      <p class="text-xs text-gray-400">6 transactions</p>
+                    </div>
+                    <b class="text-sm">Rs. 8,500</b>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"
+                    >
+                      <i data-lucide="car" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1">
+                      <p class="text-sm font-semibold">Transportation</p>
+                      <p class="text-xs text-gray-400">5 transactions</p>
+                    </div>
+                    <b class="text-sm">Rs. 6,000</b>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"
+                    >
+                      <i data-lucide="receipt" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1">
+                      <p class="text-sm font-semibold">Bills & Utilities</p>
+                      <p class="text-xs text-gray-400">3 transactions</p>
+                    </div>
+                    <b class="text-sm">Rs. 4,050</b>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center"
+                    >
+                      <i data-lucide="more-horizontal" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1">
+                      <p class="text-sm font-semibold">Others</p>
+                      <p class="text-xs text-gray-400">2 transactions</p>
+                    </div>
+                    <b class="text-sm">Rs. 4,000</b>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white border border-gray-100 rounded-2xl p-6">
+                <h3 class="font-bold">Monthly Spending</h3>
+                <p class="text-xs text-gray-400 mt-1 mb-8">
+                  Your spending trend
+                </p>
+
+                <div
+                  class="flex items-end justify-between gap-3 h-52.5 border-b border-gray-100 pb-2"
+                >
+                  <div class="flex-1 h-full flex items-end">
+                    <div
+                      class="w-full bg-red-100 rounded-t-lg"
+                      style="height: 40%"
+                    ></div>
+                  </div>
+                  <div class="flex-1 h-full flex items-end">
+                    <div
+                      class="w-full bg-red-100 rounded-t-lg"
+                      style="height: 65%"
+                    ></div>
+                  </div>
+                  <div class="flex-1 h-full flex items-end">
+                    <div
+                      class="w-full bg-red-100 rounded-t-lg"
+                      style="height: 50%"
+                    ></div>
+                  </div>
+                  <div class="flex-1 h-full flex items-end">
+                    <div
+                      class="w-full bg-red-100 rounded-t-lg"
+                      style="height: 80%"
+                    ></div>
+                  </div>
+                  <div class="flex-1 h-full flex items-end">
+                    <div
+                      class="w-full bg-red-100 rounded-t-lg"
+                      style="height: 60%"
+                    ></div>
+                  </div>
+                  <div class="flex-1 h-full flex items-end">
+                    <div
+                      class="w-full bg-red-500 rounded-t-lg"
+                      style="height: 95%"
+                    ></div>
+                  </div>
+                </div>
+                <div
+                  class="flex justify-between text-[11px] text-gray-400 mt-3"
+                >
+                  <span>Jul</span><span>Aug</span><span>Sep</span
+                  ><span>Oct</span><span>Nov</span><span>Dec</span>
+                </div>
+
+                <div class="mt-7 bg-red-50 p-4 rounded-xl">
+                  <div class="flex gap-3 items-center">
+                    <i
+                      data-lucide="alert-circle"
+                      class="w-5 h-5 text-red-500"
+                    ></i>
+                    <p class="text-sm font-semibold">Spending reminder</p>
+                  </div>
+                  <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                    Keep an eye on your shopping expenses and maintain your
+                    monthly budget.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Expense history -->
+            <div class="bg-white border border-gray-100 rounded-2xl p-5 md:p-6">
+              <div
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"
+              >
+                <div>
+                  <h3 class="font-bold">Expense History</h3>
+                  <p class="text-xs text-gray-400 mt-1">
+                    Review all your spending activities
+                  </p>
+                </div>
+                <div class="flex gap-2">
+                  <select
+                    class="border border-gray-200 rounded-lg text-xs px-3 py-2 outline-none bg-white"
+                  >
+                    <option>All Categories</option>
+                    <option>Food</option>
+                    <option>Shopping</option>
+                    <option>Transport</option>
+                  </select>
+                  <button
+                    class="border border-gray-200 rounded-lg px-3 py-2 text-xs flex gap-2 items-center"
+                  >
+                    <i data-lucide="filter" class="w-4 h-4"></i> Filter
+                  </button>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-137.5 text-left">
+                  <thead>
+                    <tr
+                      class="text-[11px] text-gray-400 uppercase border-b border-gray-100"
+                    >
+                      <th class="pb-4">Expense</th>
+                      <th class="pb-4">Category</th>
+                      <th class="pb-4">Date</th>
+                      <th class="pb-4">Amount</th>
+                      <th class="pb-4">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-sm">
+                    <tr class="border-b border-gray-50">
+                      <td class="py-5 font-semibold">Grocery Shopping</td>
+                      <td class="py-5 text-gray-500">Food</td>
+                      <td class="py-5 text-gray-500">Dec 02, 2026</td>
+                      <td class="py-5 text-red-500 font-bold">- Rs. 4,500</td>
+                      <td class="py-5">
+                        <button class="text-gray-400 hover:text-red-500">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr class="border-b border-gray-50">
+                      <td class="py-5 font-semibold">Shopping Mall</td>
+                      <td class="py-5 text-gray-500">Shopping</td>
+                      <td class="py-5 text-gray-500">Dec 02, 2026</td>
+                      <td class="py-5 text-red-500 font-bold">- Rs. 3,000</td>
+                      <td class="py-5">
+                        <button class="text-gray-400 hover:text-red-500">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-5 font-semibold">Fuel</td>
+                      <td class="py-5 text-gray-500">Transport</td>
+                      <td class="py-5 text-gray-500">Dec 03, 2026</td>
+                      <td class="py-5 text-red-500 font-bold">- Rs. 2,000</td>
+                      <td class="py-5">
+                        <button class="text-gray-400 hover:text-red-500">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <footer class="mt-10 pb-5 text-center text-xs text-gray-400">
+            © 2026 Finora. Made for better financial decisions.
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      function showPage(pageId, button) {
+        document.querySelectorAll(".page").forEach((page) => {
+          page.classList.remove("active");
+        });
+
+        document.getElementById(pageId).classList.add("active");
+
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          link.classList.remove("active");
+        });
+
+        if (button) {
+          button.classList.add("active");
+        } else {
+          document.querySelectorAll(".nav-link").forEach((link) => {
+            if (link.getAttribute("onclick").includes(pageId)) {
+              link.classList.add("active");
+            }
+          });
+        }
+
+        const titles = {
+          dashboard: "Dashboard",
+          income: "Income",
+          expenses: "Expenses",
+        };
+
+        document.getElementById("page-heading").textContent = titles[pageId];
+
+        if (window.innerWidth < 1024) {
+          document.getElementById("sidebar").classList.add("-translate-x-full");
+          document.getElementById("overlay").classList.add("hidden");
+        }
+
+        lucide.createIcons();
+      }
+
+      function toggleSidebar() {
+        document
+          .getElementById("sidebar")
+          .classList.toggle("-translate-x-full");
+        document.getElementById("overlay").classList.toggle("hidden");
+      }
+
+      lucide.createIcons();
+
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

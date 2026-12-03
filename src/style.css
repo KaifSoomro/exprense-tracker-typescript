@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+body {
+  font-family: Inter, sans-serif;
+}
+.nav-link.active {
+  background: #dcfce7;
+  color: #15803d;
+  font-weight: 600;
+}
+.page {
+  display: none;
+}
+.page.active {
+  display: block;
+}
+.sidebar {
+  transition: transform 0.3s ease;
+}
