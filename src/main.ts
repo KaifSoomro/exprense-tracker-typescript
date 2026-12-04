@@ -40,6 +40,13 @@ const displaySavingsPercentage =
 const dashboardParentTable = document.querySelector<HTMLTableSectionElement>(
   ".dashboardParentTable",
 );
+const showIncome = document.querySelector<HTMLHeadingElement>(".showIncome");
+const incomeSources =
+  document.querySelector<HTMLHeadingElement>(".incomeSources");
+const incomePagePercentage = document.querySelector<HTMLParagraphElement>(
+  ".incomePagePercentage",
+);
+const incomeShow = document.querySelector<HTMLHeadingElement>(".incomeShow");
 
 let isTransactionModalOpen: boolean = false;
 
@@ -203,24 +210,7 @@ function generateBalancePercentages(): void {
   savingsPercentage = (totalBalance / totalIncome) * 100;
 }
 
-function renderBalanceTable(): void {
-  displayTotalBalance!.innerText = `Rs. ${totalBalance || 0}`;
-  displayTotalIncome!.innerText = `Rs. ${totalIncome || 0}`;
-  displayTotalExpense!.innerText = `Rs. ${totalExpense || 0}`;
-  displaySavings!.innerText = `Rs. ${totalBalance || 0}`;
-
-  displayIncomePercentage!.innerHTML = `
-   ↑ ${incomePercentage.toFixed(0) || 0}%
-   <span class="text-gray-400 font-normal">this month</span>
-  `;
-
-  displayExpensePercentage!.innerHTML = `
-   ↑ ${expensePercentage.toFixed(0) || 0}%
-   <span class="text-gray-400 font-normal">this month</span>
-  `;
-
-  displaySavingsPercentage!.innerText = `${savingsPercentage.toFixed(0)}% of your income`;
-
+function renderDashboardTransactions(): void {
   allTransactions.slice(0, 3).forEach((T: Transaction) => {
     dashboardParentTable!.innerHTML += `
       <tr class="border-b border-gray-50">
@@ -239,6 +229,35 @@ function renderBalanceTable(): void {
                     </tr>
     `;
   });
+}
+
+function renderIncomePage(): void {
+  showIncome!.innerText = `Rs. ${totalIncome || 0}`;
+  incomeSources!.innerText = `${incomeTransactions.length || 0}`;
+  incomePagePercentage!.innerText = `↑ ${incomePercentage || 0}% from last month`;
+  incomeShow!.innerText = `${totalIncome || 0}`;
+}
+
+function renderBalanceTable(): void {
+  displayTotalBalance!.innerText = `Rs. ${totalBalance || 0}`;
+  displayTotalIncome!.innerText = `Rs. ${totalIncome || 0}`;
+  displayTotalExpense!.innerText = `Rs. ${totalExpense || 0}`;
+  displaySavings!.innerText = `Rs. ${totalBalance || 0}`;
+
+  displayIncomePercentage!.innerHTML = `
+   ↑ ${incomePercentage.toFixed(0) || 0}%
+   <span class="text-gray-400 font-normal">this month</span>
+  `;
+
+  displayExpensePercentage!.innerHTML = `
+   ↑ ${expensePercentage.toFixed(0) || 0}%
+   <span class="text-gray-400 font-normal">this month</span>
+  `;
+
+  displaySavingsPercentage!.innerText = `${savingsPercentage.toFixed(0)}% of your income`;
+
+  renderDashboardTransactions();
+  renderIncomePage();
 }
 
 calculateTotalBalance();
