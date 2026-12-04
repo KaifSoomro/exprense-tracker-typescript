@@ -23,6 +23,23 @@ const description_input =
   document.querySelector<HTMLTextAreaElement>("#description");
 const saveTransactionBtn =
   document.querySelector<HTMLButtonElement>("#save-transaction");
+const displayTotalBalance = document.querySelector<HTMLHeadingElement>(
+  ".displayTotalBalance",
+);
+const displayTotalIncome =
+  document.querySelector<HTMLHeadingElement>(".totalIncome");
+const displayTotalExpense =
+  document.querySelector<HTMLHeadingElement>(".totalExpense");
+const displaySavings = document.querySelector<HTMLHeadingElement>(".savings");
+const displayIncomePercentage =
+  document.querySelector<HTMLHeadingElement>(".incomePercentage");
+const displayExpensePercentage =
+  document.querySelector<HTMLHeadingElement>(".expensePercentage");
+const displaySavingsPercentage =
+  document.querySelector<HTMLParagraphElement>(".savingsPercentage");
+const dashboardParentTable = document.querySelector<HTMLTableSectionElement>(
+  ".dashboardParentTable",
+);
 
 let isTransactionModalOpen: boolean = false;
 
@@ -35,7 +52,19 @@ type Transaction = {
   description?: string;
 };
 
-let allTransactions: Transaction[] = [];
+let allTransactions: Transaction[] = JSON.parse(
+  localStorage.getItem("transaction") || "[]",
+);
+
+let incomeTransactions: Transaction[] = [];
+
+let expenseTransactions: Transaction[] = [];
+let totalIncome: number;
+let totalExpense: number;
+let totalBalance: number;
+let incomePercentage: number;
+let expensePercentage: number;
+let savingsPercentage: number;
 
 const incomeActiveClasses: string = `
   flex items-center justify-center gap-2 py-3 rounded-xl
@@ -61,7 +90,7 @@ const expenseInActiveClasses: string = `
   font-semibold text-sm transition transcation-type-btn
 `;
 
-localStorage.setItem("transaction", "income");
+localStorage.setItem("transaction_type", "income");
 
 function closeTransactionModal(): void {
   isTransactionModalOpen = false;
@@ -70,7 +99,7 @@ function closeTransactionModal(): void {
 }
 
 function clearTransactionModalInputs(): void {
-  input_amount!.value = ""
+  input_amount!.value = "";
   input_title!.value = "";
   select_category!.value = "";
   input_date!.value = "";
@@ -137,17 +166,79 @@ saveTransactionBtn?.addEventListener("click", (): void => {
 });
 
 function createTransactionData(T: Transaction): void {
-  const newData: Transaction = {
-    type: T.type,
-    amount: T.amount,
-    title: T.title,
-    category: T.category,
-    date: T.date,
-    description: T.description,
-  };
-
-  allTransactions.push(newData);
+  allTransactions.push(T);
   localStorage.setItem("transaction", JSON.stringify(allTransactions));
+
   clearTransactionModalInputs();
   closeTransactionModal();
+  calculateTotalBalance();
 }
+
+function calculateTotalBalance(): void {
+  incomeTransactions = allTransactions.filter((t) => t.type === "income");
+  expenseTransactions = allTransactions.filter((t) => t.type === "expense");
+
+  totalIncome = incomeTransactions.reduce(
+    (acc: number, current: Transaction) => {
+      return acc + current.amount;
+    },
+    0,
+  );
+
+  totalExpense = expenseTransactions.reduce(
+    (acc: number, current: Transaction) => {
+      return acc + current.amount;
+    },
+    0,
+  );
+
+  totalBalance = totalIncome - totalExpense;
+  generateBalancePercentages();
+  renderBalanceTable();
+}
+
+function generateBalancePercentages(): void {
+  incomePercentage = (totalIncome / totalIncome) * 100;
+  expensePercentage = (totalExpense / totalIncome) * 100;
+  savingsPercentage = (totalBalance / totalIncome) * 100;
+}
+
+function renderBalanceTable(): void {
+  displayTotalBalance!.innerText = `Rs. ${totalBalance || 0}`;
+  displayTotalIncome!.innerText = `Rs. ${totalIncome || 0}`;
+  displayTotalExpense!.innerText = `Rs. ${totalExpense || 0}`;
+  displaySavings!.innerText = `Rs. ${totalBalance || 0}`;
+
+  displayIncomePercentage!.innerHTML = `
+   ↑ ${incomePercentage.toFixed(0) || 0}%
+   <span class="text-gray-400 font-normal">this month</span>
+  `;
+
+  displayExpensePercentage!.innerHTML = `
+   ↑ ${expensePercentage.toFixed(0) || 0}%
+   <span class="text-gray-400 font-normal">this month</span>
+  `;
+
+  displaySavingsPercentage!.innerText = `${savingsPercentage.toFixed(0)}% of your income`;
+
+  allTransactions.slice(0, 3).forEach((T: Transaction) => {
+    dashboardParentTable!.innerHTML += `
+      <tr class="border-b border-gray-50">
+                      <td class="py-4 font-semibold capitalize">${T.title}</td>
+                      <td class="py-4 text-gray-500">${T.category}</td>
+                      <td class="py-4 text-gray-500">${T.date}</td>
+                      <td class="py-4 ${T.type === "income" ? "text-green-600" : "text-red-600"} font-bold">
+                        ${T.type === "income" ? `+ Rs. ${T.amount}` : `- Rs. ${T.amount}`}
+                      </td>
+                      <td class="py-4">
+                        <span
+                          class="${T.type === "income" ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"} px-3 py-1 rounded-full text-[10px] font-bold capitalize"
+                        >${T.type}</span
+                        >
+                      </td>
+                    </tr>
+    `;
+  });
+}
+
+calculateTotalBalance();

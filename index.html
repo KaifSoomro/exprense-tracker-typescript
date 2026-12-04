@@ -377,7 +377,7 @@
                     <i data-lucide="wallet" class="w-5 h-5"></i>
                   </div>
                 </div>
-                <h3 class="text-3xl font-extrabold mt-5">Rs. 85,450</h3>
+                <h3 class="text-3xl font-extrabold mt-5 displayTotalBalance">Rs. 0</h3>
                 <p class="text-xs text-green-100 mt-3">
                   Your available balance
                 </p>
@@ -392,10 +392,9 @@
                     <i data-lucide="arrow-down-left" class="w-5 h-5"></i>
                   </div>
                 </div>
-                <h3 class="text-2xl font-extrabold mt-5">Rs. 120,000</h3>
-                <p class="text-xs text-green-600 mt-3 font-medium">
-                  ↑ 12.5%
-                  <span class="text-gray-400 font-normal">this month</span>
+                <h3 class="text-2xl font-extrabold mt-5 totalIncome">Rs. 0</h3>
+                <p class="text-xs text-green-600 mt-3 font-medium incomePercentage">
+                 
                 </p>
               </div>
 
@@ -408,9 +407,9 @@
                     <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
                   </div>
                 </div>
-                <h3 class="text-2xl font-extrabold mt-5">Rs. 34,550</h3>
-                <p class="text-xs text-red-500 mt-3 font-medium">
-                  ↑ 4.2%
+                <h3 class="text-2xl font-extrabold mt-5 totalExpense">Rs. 0</h3>
+                <p class="text-xs text-red-500 mt-3 font-medium expensePercentage">
+                  ↑ 0%
                   <span class="text-gray-400 font-normal">this month</span>
                 </p>
               </div>
@@ -424,185 +423,11 @@
                     <i data-lucide="piggy-bank" class="w-5 h-5"></i>
                   </div>
                 </div>
-                <h3 class="text-2xl font-extrabold mt-5">Rs. 85,450</h3>
-                <p class="text-xs text-gray-400 mt-3">71% of your income</p>
+                <h3 class="text-2xl font-extrabold mt-5 savings">Rs. 0</h3>
+                <p class="text-xs text-gray-400 mt-3 savingsPercentage">0% of your income</p>
               </div>
             </div>
 
-            <!-- Chart and Expense Breakdown -->
-            <div class="grid grid-cols-1 xl:grid-cols-3 gap-5 mb-7">
-              <div
-                class="xl:col-span-2 bg-white border border-gray-100 rounded-2xl p-5 md:p-6"
-              >
-                <div class="flex justify-between items-center mb-7">
-                  <div>
-                    <h3 class="font-bold text-base">Income vs Expenses</h3>
-                    <p class="text-xs text-gray-400 mt-1">
-                      Your financial activity throughout the year
-                    </p>
-                  </div>
-                  <select
-                    class="text-xs border border-gray-200 rounded-lg px-3 py-2 outline-none bg-white"
-                  >
-                    <option>This Year</option>
-                    <option>This Month</option>
-                  </select>
-                </div>
-
-                <div class="flex items-center gap-5 mb-6">
-                  <div class="flex items-center gap-2 text-xs text-gray-500">
-                    <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
-                    Income
-                  </div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500">
-                    <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
-                    Expenses
-                  </div>
-                </div>
-
-                <div
-                  class="h-52.5 flex items-end justify-between gap-3 border-b border-gray-100 pb-2 px-1"
-                >
-                  <div
-                    class="flex-1 h-full flex items-end justify-center gap-1"
-                  >
-                    <div
-                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
-                      style="height: 65%"
-                    ></div>
-                    <div
-                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
-                      style="height: 35%"
-                    ></div>
-                  </div>
-                  <div
-                    class="flex-1 h-full flex items-end justify-center gap-1"
-                  >
-                    <div
-                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
-                      style="height: 80%"
-                    ></div>
-                    <div
-                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
-                      style="height: 45%"
-                    ></div>
-                  </div>
-                  <div
-                    class="flex-1 h-full flex items-end justify-center gap-1"
-                  >
-                    <div
-                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
-                      style="height: 55%"
-                    ></div>
-                    <div
-                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
-                      style="height: 30%"
-                    ></div>
-                  </div>
-                  <div
-                    class="flex-1 h-full flex items-end justify-center gap-1"
-                  >
-                    <div
-                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
-                      style="height: 90%"
-                    ></div>
-                    <div
-                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
-                      style="height: 50%"
-                    ></div>
-                  </div>
-                  <div
-                    class="flex-1 h-full flex items-end justify-center gap-1"
-                  >
-                    <div
-                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
-                      style="height: 70%"
-                    ></div>
-                    <div
-                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
-                      style="height: 40%"
-                    ></div>
-                  </div>
-                  <div
-                    class="flex-1 h-full flex items-end justify-center gap-1"
-                  >
-                    <div
-                      class="w-3 sm:w-5 bg-green-500 rounded-t-md"
-                      style="height: 95%"
-                    ></div>
-                    <div
-                      class="w-3 sm:w-5 bg-red-300 rounded-t-md"
-                      style="height: 55%"
-                    ></div>
-                  </div>
-                </div>
-                <div
-                  class="flex justify-between text-[11px] text-gray-400 mt-3 px-1"
-                >
-                  <span>Jan</span><span>Mar</span><span>May</span
-                  ><span>Jul</span><span>Sep</span><span>Dec</span>
-                </div>
-              </div>
-
-              <!-- Breakdown -->
-              <div
-                class="bg-white border border-gray-100 rounded-2xl p-5 md:p-6"
-              >
-                <h3 class="font-bold text-base">Expense Breakdown</h3>
-                <p class="text-xs text-gray-400 mt-1">Where your money goes</p>
-
-                <div
-                  class="relative w-40 h-40 mx-auto my-7 rounded-full"
-                  style="
-                    background: conic-gradient(
-                      #16a34a 0% 35%,
-                      #ef4444 35% 60%,
-                      #f59e0b 60% 78%,
-                      #3b82f6 78% 90%,
-                      #a855f7 90% 100%
-                    );
-                  "
-                >
-                  <div
-                    class="absolute inset-5 rounded-full bg-white flex flex-col items-center justify-center"
-                  >
-                    <span class="text-xs text-gray-400">Total</span>
-                    <span class="font-extrabold text-lg">34,550</span>
-                  </div>
-                </div>
-
-                <div class="space-y-3">
-                  <div class="flex justify-between text-xs">
-                    <span class="flex items-center gap-2"
-                      ><span class="w-2 h-2 rounded-full bg-green-600"></span
-                      >Food</span
-                    >
-                    <b>35%</b>
-                  </div>
-                  <div class="flex justify-between text-xs">
-                    <span class="flex items-center gap-2"
-                      ><span class="w-2 h-2 rounded-full bg-red-500"></span
-                      >Shopping</span
-                    >
-                    <b>25%</b>
-                  </div>
-                  <div class="flex justify-between text-xs">
-                    <span class="flex items-center gap-2"
-                      ><span class="w-2 h-2 rounded-full bg-amber-500"></span
-                      >Transport</span
-                    >
-                    <b>18%</b>
-                  </div>
-                  <div class="flex justify-between text-xs">
-                    <span class="flex items-center gap-2"
-                      ><span class="w-2 h-2 rounded-full bg-blue-500"></span
-                      >Bills</span
-                    >
-                    <b>12%</b>
-                  </div>
-                </div>
-              </div>
-            </div>
 
             <!-- Recent Transactions -->
             <div class="bg-white border border-gray-100 rounded-2xl p-5 md:p-6">
@@ -634,47 +459,8 @@
                       <th class="pb-4 font-semibold">Status</th>
                     </tr>
                   </thead>
-                  <tbody class="text-sm">
-                    <tr class="border-b border-gray-50">
-                      <td class="py-4 font-semibold">Monthly Salary</td>
-                      <td class="py-4 text-gray-500">Salary</td>
-                      <td class="py-4 text-gray-500">Dec 01, 2026</td>
-                      <td class="py-4 text-green-600 font-bold">
-                        + Rs. 80,000
-                      </td>
-                      <td class="py-4">
-                        <span
-                          class="bg-green-50 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold"
-                          >Income</span
-                        >
-                      </td>
-                    </tr>
-                    <tr class="border-b border-gray-50">
-                      <td class="py-4 font-semibold">Grocery Shopping</td>
-                      <td class="py-4 text-gray-500">Food</td>
-                      <td class="py-4 text-gray-500">Dec 02, 2026</td>
-                      <td class="py-4 text-red-500 font-bold">- Rs. 4,500</td>
-                      <td class="py-4">
-                        <span
-                          class="bg-red-50 text-red-600 px-3 py-1 rounded-full text-[10px] font-bold"
-                          >Expense</span
-                        >
-                      </td>
-                    </tr>
-                    <tr>
-                      <td class="py-4 font-semibold">Freelance Project</td>
-                      <td class="py-4 text-gray-500">Freelance</td>
-                      <td class="py-4 text-gray-500">Dec 03, 2026</td>
-                      <td class="py-4 text-green-600 font-bold">
-                        + Rs. 40,000
-                      </td>
-                      <td class="py-4">
-                        <span
-                          class="bg-green-50 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold"
-                          >Income</span
-                        >
-                      </td>
-                    </tr>
+                  <tbody class="text-sm dashboardParentTable">
+                    
                   </tbody>
                 </table>
               </div>
