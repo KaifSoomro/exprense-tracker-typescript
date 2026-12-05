@@ -52,10 +52,14 @@ const income_model = document.querySelector<HTMLDivElement>(
 );
 const add_income_btn =
   document.querySelector<HTMLButtonElement>(".income_open_btn");
-const close_income_modal =
-  document.querySelector<HTMLButtonElement>("#close-income-modal");
-const cancel_income_modal =
-  document.querySelector<HTMLButtonElement>("#cancel-income-transaction");
+const close_income_modal = document.querySelector<HTMLButtonElement>(
+  "#close-income-modal",
+);
+const cancel_income_modal = document.querySelector<HTMLButtonElement>(
+  "#cancel-income-transaction",
+);
+const income_tbody =
+  document.querySelector<HTMLTableSectionElement>(".income_table");
 
 let isTransactionModalOpen: boolean = false;
 let isIncomeTransactionModalOpen: boolean = false;
@@ -71,13 +75,31 @@ type Transaction = {
   description?: string;
 };
 
+type IncomeTransaction = {
+  type: "income";
+  amount: number;
+  title: string;
+  category: string;
+  date: string;
+  description?: string;
+};
+
+type ExpenseTransaction = {
+  type: "expense";
+  amount: number;
+  title: string;
+  category: string;
+  date: string;
+  description?: string;
+};
+
 let allTransactions: Transaction[] = JSON.parse(
   localStorage.getItem("transaction") || "[]",
 );
 
-let incomeTransactions: Transaction[] = [];
+let incomeTransactions: IncomeTransaction[] = [];
 
-let expenseTransactions: Transaction[] = [];
+let expenseTransactions: ExpenseTransaction[] = [];
 let totalIncome: number = 0;
 let totalExpense: number = 0;
 let totalBalance: number = 0;
@@ -196,18 +218,22 @@ function createTransactionData(T: Transaction): void {
 }
 
 function calculateTotalBalance(): void {
-  incomeTransactions = allTransactions.filter((t) => t.type === "income");
-  expenseTransactions = allTransactions.filter((t) => t.type === "expense");
+  incomeTransactions = allTransactions.filter(
+    (t): t is IncomeTransaction => t.type === "income",
+  );
+  expenseTransactions = allTransactions.filter(
+    (t): t is ExpenseTransaction => t.type === "expense",
+  );
 
   totalIncome = incomeTransactions.reduce(
-    (acc: number, current: Transaction) => {
+    (acc: number, current: IncomeTransaction) => {
       return acc + current.amount;
     },
     0,
   );
 
   totalExpense = expenseTransactions.reduce(
-    (acc: number, current: Transaction) => {
+    (acc: number, current: ExpenseTransaction) => {
       return acc + current.amount;
     },
     0,
@@ -271,6 +297,7 @@ function renderBalanceTable(): void {
   displaySavingsPercentage!.innerText = `${savingsPercentage.toFixed(0)}% of your income`;
 
   renderDashboardTransactions();
+  renderIncomePageTable();
   renderIncomePage();
 }
 
@@ -291,8 +318,28 @@ function closeIncomeModal(): void {
 
 close_income_modal?.addEventListener("click", (): void => {
   closeIncomeModal();
-})
+});
 
 cancel_income_modal?.addEventListener("click", (): void => {
   closeIncomeModal();
-})
+});
+
+function renderIncomePageTable(): void {
+  incomeTransactions.forEach((T: IncomeTransaction) => {
+    income_tbody!.innerHTML += `
+      <tr class="border-b border-gray-50">
+            <td class="py-5 font-semibold capitalize">${T.title}</td>
+            <td class="py-5 text-gray-500 capitalize">${T.type}</td>
+            <td class="py-5 text-gray-500">${T.date}</td>
+            <td class="py-5 font-bold text-green-600">
+                + Rs. ${T.amount}
+            </td>
+            <td class="py-5">
+              <span
+              class="text-green-700 bg-green-50 rounded-full px-3 py-1 text-xs"
+              >Received</span>
+            </td>
+      </tr>
+    `;
+  });
+}
