@@ -47,11 +47,23 @@ const incomePagePercentage = document.querySelector<HTMLParagraphElement>(
   ".incomePagePercentage",
 );
 const incomeShow = document.querySelector<HTMLHeadingElement>(".incomeShow");
+const income_model = document.querySelector<HTMLDivElement>(
+  "#income-transaction-modal",
+);
+const add_income_btn =
+  document.querySelector<HTMLButtonElement>(".income_open_btn");
+const close_income_modal =
+  document.querySelector<HTMLButtonElement>("#close-income-modal");
+const cancel_income_modal =
+  document.querySelector<HTMLButtonElement>("#cancel-income-transaction");
 
 let isTransactionModalOpen: boolean = false;
+let isIncomeTransactionModalOpen: boolean = false;
+
+type TransactionType = "income" | "expense";
 
 type Transaction = {
-  type: string | null;
+  type: "income" | "expense";
   amount: number;
   title: string;
   category: string;
@@ -66,12 +78,12 @@ let allTransactions: Transaction[] = JSON.parse(
 let incomeTransactions: Transaction[] = [];
 
 let expenseTransactions: Transaction[] = [];
-let totalIncome: number;
-let totalExpense: number;
-let totalBalance: number;
-let incomePercentage: number;
-let expensePercentage: number;
-let savingsPercentage: number;
+let totalIncome: number = 0;
+let totalExpense: number = 0;
+let totalBalance: number = 0;
+let incomePercentage: number = 0;
+let expensePercentage: number = 0;
+let savingsPercentage: number = 0;
 
 const incomeActiveClasses: string = `
   flex items-center justify-center gap-2 py-3 rounded-xl
@@ -158,10 +170,12 @@ saveTransactionBtn?.addEventListener("click", (): void => {
     return;
   }
 
-  const t: string | null = localStorage.getItem("transaction_type");
+  const storedType = localStorage.getItem("transaction_type");
+
+  const t: TransactionType = storedType === "income" ? "income" : "expense";
 
   const data: Transaction = {
-    type: t || "income",
+    type: t,
     amount: Number(input_amount.value),
     title: input_title.value,
     category: select_category.value,
@@ -261,3 +275,24 @@ function renderBalanceTable(): void {
 }
 
 calculateTotalBalance();
+
+add_income_btn?.addEventListener("click", (): void => {
+  if (isIncomeTransactionModalOpen == false) {
+    income_model?.classList.add("flex");
+    income_model?.classList.remove("hidden");
+  }
+});
+
+function closeIncomeModal(): void {
+  isIncomeTransactionModalOpen = false;
+  income_model?.classList.add("hidden");
+  income_model?.classList.remove("flex");
+}
+
+close_income_modal?.addEventListener("click", (): void => {
+  closeIncomeModal();
+})
+
+cancel_income_modal?.addEventListener("click", (): void => {
+  closeIncomeModal();
+})

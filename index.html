@@ -35,7 +35,6 @@
 
   <body class="bg-[#F7F8F7] text-gray-900">
     <div class="min-h-screen flex">
-
       <!-- Add Transaction Modal -->
       <div
         id="transaction-modal"
@@ -74,7 +73,7 @@
               <div class="grid grid-cols-2 gap-3">
                 <button
                   id="income-type"
-                  class="flex items-center justify-center gap-2 py-3 rounded-xl border  text-green-500 bg-green-50 border-green-300 font-semibold text-sm transition transcation-type-btn"
+                  class="flex items-center justify-center gap-2 py-3 rounded-xl border text-green-500 bg-green-50 border-green-300 font-semibold text-sm transition transcation-type-btn"
                 >
                   <i data-lucide="trending-up" class="w-4 h-4"></i>
                   Income
@@ -203,6 +202,187 @@
             >
               <i data-lucide="plus" class="w-4 h-4"></i>
               Save Transaction
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Income modal -->
+
+      <div
+        id="income-transaction-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+      >
+        <div
+          class="bg-white w-full max-w-120 rounded-2xl shadow-2xl overflow-hidden"
+        >
+          <!-- Header -->
+          <div
+            class="flex items-center justify-between px-6 py-5 border-b border-gray-100"
+          >
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span
+                  class="w-8 h-8 rounded-lg bg-green-50 text-green-600 flex items-center justify-center"
+                >
+                  <i data-lucide="trending-up" class="w-5 h-5"></i>
+                </span>
+                <h2 class="text-xl font-bold text-gray-900">Add Income</h2>
+              </div>
+
+              <p class="text-xs text-gray-400 mt-1">
+                Record your earnings and track your income
+              </p>
+            </div>
+
+            <button
+              id="close-income-modal"
+              class="w-9 h-9 rounded-xl bg-gray-50 hover:bg-red-50 hover:text-red-500 flex items-center justify-center text-gray-500 transition"
+            >
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Form -->
+          <div class="p-6 space-y-5">
+            <!-- Income Badge -->
+            <div
+              class="flex items-center gap-3 p-3 rounded-xl bg-green-50 border border-green-100"
+            >
+              <div
+                class="w-10 h-10 rounded-xl bg-green-100 text-green-600 flex items-center justify-center"
+              >
+                <i data-lucide="wallet" class="w-5 h-5"></i>
+              </div>
+
+              <div>
+                <p class="text-sm font-semibold text-green-700">
+                  Income Transaction
+                </p>
+                <p class="text-xs text-green-600">
+                  You're adding money to your balance
+                </p>
+              </div>
+            </div>
+
+            <!-- Amount -->
+            <div>
+              <label
+                for="amount"
+                class="block text-sm font-semibold text-gray-700 mb-2"
+              >
+                Income Amount
+              </label>
+
+              <div class="relative">
+                <span
+                  class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-semibold"
+                >
+                  Rs.
+                </span>
+
+                <input
+                  id="amount"
+                  type="number"
+                  min="0"
+                  placeholder="0.00"
+                  class="w-full border border-gray-200 rounded-xl pl-14 pr-4 py-3.5 text-lg font-bold outline-none focus:border-green-500 focus:ring-4 focus:ring-green-500/10 transition"
+                />
+              </div>
+            </div>
+
+            <!-- Title -->
+            <div>
+              <label
+                for="title"
+                class="block text-sm font-semibold text-gray-700 mb-2"
+              >
+                Income Title
+              </label>
+
+              <input
+                id="title"
+                type="text"
+                placeholder="e.g. Monthly Salary"
+                class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-green-500 focus:ring-4 focus:ring-green-500/10 transition"
+              />
+            </div>
+
+            <!-- Category and Date -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  for="category"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                >
+                  Category
+                </label>
+
+                <select
+                  id="category"
+                  class="w-full border border-gray-200 rounded-xl px-3 py-3 text-sm bg-white outline-none focus:border-green-500"
+                >
+                  <option value="">Select category</option>
+                  <option value="Salary">Salary</option>
+                  <option value="Freelance">Freelance</option>
+                  <option value="Business">Business</option>
+                  <option value="Investment">Investment</option>
+                  <option value="Gift">Gift</option>
+                  <option value="Bonus">Bonus</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="date"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                >
+                  Date
+                </label>
+
+                <input
+                  id="date"
+                  type="date"
+                  class="w-full min-w-0 border border-gray-200 rounded-xl px-2 py-3 text-sm bg-white outline-none focus:border-green-500"
+                />
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div>
+              <label
+                for="description"
+                class="block text-sm font-semibold text-gray-700 mb-2"
+              >
+                Description
+                <span class="text-gray-400 font-normal">(Optional)</span>
+              </label>
+
+              <textarea
+                id="description"
+                rows="2"
+                placeholder="Add some notes about this income..."
+                class="w-full resize-none border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-green-500 focus:ring-4 focus:ring-green-500/10 transition"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="px-6 py-5 bg-gray-50 border-t border-gray-100 flex gap-3">
+            <button
+              id="cancel-income-transaction"
+              class="flex-1 py-3 rounded-xl border border-gray-200 bg-white text-gray-600 text-sm font-semibold hover:bg-gray-100 transition"
+            >
+              Cancel
+            </button>
+
+            <button
+              id="save-transaction"
+              class="flex-1 py-3 rounded-xl bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2"
+            >
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Save Income
             </button>
           </div>
         </div>
@@ -377,7 +557,9 @@
                     <i data-lucide="wallet" class="w-5 h-5"></i>
                   </div>
                 </div>
-                <h3 class="text-3xl font-extrabold mt-5 displayTotalBalance">Rs. 0</h3>
+                <h3 class="text-3xl font-extrabold mt-5 displayTotalBalance">
+                  Rs. 0
+                </h3>
                 <p class="text-xs text-green-100 mt-3">
                   Your available balance
                 </p>
@@ -393,9 +575,9 @@
                   </div>
                 </div>
                 <h3 class="text-2xl font-extrabold mt-5 totalIncome">Rs. 0</h3>
-                <p class="text-xs text-green-600 mt-3 font-medium incomePercentage">
-                 
-                </p>
+                <p
+                  class="text-xs text-green-600 mt-3 font-medium incomePercentage"
+                ></p>
               </div>
 
               <div class="bg-white border border-gray-100 rounded-2xl p-5">
@@ -408,7 +590,9 @@
                   </div>
                 </div>
                 <h3 class="text-2xl font-extrabold mt-5 totalExpense">Rs. 0</h3>
-                <p class="text-xs text-red-500 mt-3 font-medium expensePercentage">
+                <p
+                  class="text-xs text-red-500 mt-3 font-medium expensePercentage"
+                >
                   ↑ 0%
                   <span class="text-gray-400 font-normal">this month</span>
                 </p>
@@ -424,10 +608,11 @@
                   </div>
                 </div>
                 <h3 class="text-2xl font-extrabold mt-5 savings">Rs. 0</h3>
-                <p class="text-xs text-gray-400 mt-3 savingsPercentage">0% of your income</p>
+                <p class="text-xs text-gray-400 mt-3 savingsPercentage">
+                  0% of your income
+                </p>
               </div>
             </div>
-
 
             <!-- Recent Transactions -->
             <div class="bg-white border border-gray-100 rounded-2xl p-5 md:p-6">
@@ -459,9 +644,7 @@
                       <th class="pb-4 font-semibold">Status</th>
                     </tr>
                   </thead>
-                  <tbody class="text-sm dashboardParentTable">
-                    
-                  </tbody>
+                  <tbody class="text-sm dashboardParentTable"></tbody>
                 </table>
               </div>
             </div>
@@ -481,7 +664,7 @@
                 </p>
               </div>
               <button
-                class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"
+                class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 income_open_btn"
               >
                 <i data-lucide="plus" class="w-4 h-4"></i> Add Income
               </button>
@@ -997,7 +1180,6 @@
       }
 
       lucide.createIcons();
-
     </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
